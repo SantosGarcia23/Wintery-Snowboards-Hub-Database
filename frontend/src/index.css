@@ -1,0 +1,421 @@
+/* ============================
+   Global reset & base layout
+   ============================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #e8f9e1;
+  color: #222;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden; /* avoid sideways scroll from the shape */
+}
+
+/* Snow heap / hill at bottom */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  bottom: -40px;
+  width: 140%;
+  height: 160px;
+  z-index: -1;
+  pointer-events: none;
+
+  background: #ffffff;
+  border-top-left-radius: 60% 80%;
+  border-top-right-radius: 200% 220%;
+  transform: translateX(-10%);
+}
+
+
+/* ============================
+   Typography & headings
+   ============================ */
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: #184b2f;
+}
+
+h2 {
+  text-align: center;
+}
+
+/* Intro text above nav */
+body > p {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #355546;
+}
+
+.intro-copy {
+  max-width: 760px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.intro-copy p {
+  font-size: 1.1rem;
+  color: #1f4f72; /* icy blue */
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+
+/* ============================
+   Navigation
+   ============================ */
+
+nav {
+  margin-bottom: 24px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffffcc;
+  color: #184b2f;
+  border: 1px solid #b9dfb0;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: #c8f0b7;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+
+/* ============================
+   Main content layout
+   ============================ */
+
+.data-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* Optional: column wrapper for tabs + form */
+.data-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* ============================
+   Tabs above the side panel
+   ============================ */
+
+.data-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.data-tabs .tab-button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #b9dfb0;
+  background: #ffffffcc;
+  color: #184b2f;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.data-tabs .tab-button:hover {
+  background: #ecfbe2;
+}
+
+.data-tabs .tab-button.active {
+  background: #c8f0b7;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+
+/* ============================
+   Reusable side form panel
+   ============================ */
+
+.side-panel-form {
+  background: #ffffffdd;
+  border: 1px solid #c7e2bf;
+  border-radius: 8px;
+  padding: 16px 20px;
+  max-width: 260px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Form labels vertical stack */
+.side-panel-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #305040;
+}
+
+/* Text / email / etc fields */
+.side-panel-form input[type="text"],
+.side-panel-form input[type="email"],
+.side-panel-form input[type="number"],
+.side-panel-form input[type="date"],
+.side-panel-form input[type="decimal"],
+.side-panel-form select {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #b0cfab;
+}
+
+/* Actions row at the bottom */
+.side-panel-form .form-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Optional modifier: 2-column form layout (for pages that need it) */
+.side-panel-form.two-col-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+.side-panel-form.two-col-form .form-actions {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+
+/* ============================
+   Form buttons
+   ============================ */
+
+#save-btn,
+#cancel-edit-btn {
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+#style-btn {
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  width: 75px;
+  height: 20px;
+}
+
+/* Primary (green) action buttons */
+#style-btn,
+#save-btn,
+form#delete-btn button {
+  background: #2f7c46;
+  color: #fff;
+}
+
+#save-btn:hover,
+#style-btn:hover {
+  background: #27653a;
+}
+
+/* Secondary / cancel */
+#cancel-edit-btn {
+  background: #e0e5df;
+  color: #333;
+  margin-left: 8px;
+}
+
+
+/* ============================
+   Data table
+   ============================ */
+
+table {
+  align-items: center;
+}
+
+.data-table {
+  flex: 1;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: none;
+  background: #ffffffdd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Table header */
+.data-table thead {
+  background: #c7ecc0;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddebd8;
+  font-size: 0.9rem;
+}
+
+/* Zebra striping for rows */
+table#reuse-table tbody tr:nth-child(even) {
+  background: #f7fbf5;
+}
+
+/* Hover highlight */
+table#reuse-table tbody tr:hover {
+  background: #eaf6e2;
+}
+
+/* Action buttons inside table default to icon style */
+table#reuse-table button {
+  padding: 0;
+  margin-right: 4px;
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Optional color hints for actions */
+table#reuse-table button[data-action="edit"] {
+  background: #f6d077;
+  color: #4a3a11;
+}
+
+table#reuse-table button[data-action="delete"] {
+  background: #f29388;
+  color: #4a1111;
+}
+
+
+/* ============================
+   Icon buttons (plus, pencil, trash)
+   ============================ */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  background: none;
+  color: #184b2f;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+
+.icon-button.primary {
+  background: #2f7c46;
+  color: #fff;
+}
+
+.icon-button + .icon-button {
+  margin-left: 4px;
+}
+
+.delete-icon {
+  color: #b3261e; /* red-ish */
+}
+
+.edit-icon {
+  background: #f6d077;
+  color: #4a3a11;
+}
+
+
+/* ============================
+   Modal
+   ============================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* darkens background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  min-width: 320px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  padding-top: 4px;
+}
+
+
+/* ============================
+   Misc
+   ============================ */
+
+hr {
+  border: none;
+  border-top: 1px solid #cce0c3;
+  margin: 12px 0 16px;
+  width: 100%;
+  max-width: 840px;
+}
