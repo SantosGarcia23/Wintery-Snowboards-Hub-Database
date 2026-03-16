@@ -77,18 +77,14 @@ function Invoices({ backendURL }) {
                     <tr>
                         { invoices.length > 0 && Object.keys(invoices[0]).map((header, index) => (
                             <th key={index}>{header}</th>
-                        ))}                 
+                        ))} 
+                        <th> Actions </th>                
                     </tr>
                 </thead>
 
                 <tbody id="invoices-tbody">
                     {invoices.map((invoiceID, index) => (
-                        <tr key={index}>
-                            {Object.values(invoiceID).map((value, index) => (
-                                <td key={index}>{value ?? "NULL"}</td>
-                            ))}
-                        </tr>
-
+                        <TableRow key={index} rowObject={invoiceID} backendURL={backendURL} refresh={getData}/>
                     ))}
                 </tbody>
             </table>
